@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChatGPT Popup Launcher</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      color: #222;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    main {
+      background: white;
+      padding: 32px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.10);
+      text-align: center;
+      width: min(340px, calc(100% - 48px));
+    }
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 14px 22px;
+      background: #10a37f;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover { background: #0d8c6d; }
+    p { color: #666; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <main>
+    <h2>ChatGPT</h2>
+    <p>Click below to open ChatGPT in a separate window.</p>
+    <button type="button" onclick="openChatGPT()">Open ChatGPT</button>
+  </main>
+
+  <script>
+    function openChatGPT() {
+      const popup = window.open(
+        "https://chatgpt.com/",
+        "ChatGPTPopup",
+        "popup=yes,width=520,height=760,resizable=yes,scrollbars=yes"
+      );
+
+      if (!popup) {
+        alert("Your browser blocked the popup. Allow pop-ups for this launcher page, then click the button again.");
+      } else {
+        popup.focus();
+      }
+    }
+  </script>
+</body>
+</html>
